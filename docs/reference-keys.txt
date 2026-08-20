@@ -1,3 +1,5 @@
+fig:nice-fig
+tab:nice-tab
 analisis-exploratorio-bivariado
 paquete-ggally
 diagramas-de-dispersión-de-las-variables-independientes
@@ -9,3 +11,11 @@ número-de-hogares
 latitud
 longitud
 síntesis-general
+intro
+literature
+methods
+math-example
+applications
+example-one
+example-two
+final-words
