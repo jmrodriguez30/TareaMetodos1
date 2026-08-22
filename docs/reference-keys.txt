@@ -1,3 +1,12 @@
+fig:nice-fig
+tab:nice-tab
+intro
+literature
+methods
+math-example
+applications
+example-one
+example-two
 presión-arterial-razón-de-varianzas-y-diferencia-de-medias
 datos
 análisis-exploratorio-presión-sistólica-vs.-presión-diastólica
@@ -13,3 +22,4 @@ verificación-manual-pooled-variance
 comparación-t.test-vs.-cálculo-manual
 diferencia-de-medias-con-distribución-normal-z
 comparación-t-vs.-z
+final-words
