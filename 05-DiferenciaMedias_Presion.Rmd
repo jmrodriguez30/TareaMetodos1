@@ -1,0 +1,275 @@
+# Presión arterial: Razón de varianzas y Diferencia de medias
+
+*Sergio Cuello y Juan Rodriguez*
+
+*2026-08-20*
+
+```{r setup_presion, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+```{r librerias_presion}
+library(readxl)
+library(tidyverse)
+```
+
+## Datos
+
+Se cargan los datos de presión (sistólica y diastólica) desde el archivo `datos_medicos.xlsx`.
+
+```{r data_presion}
+df <- read_excel("datos_medicos.xlsx")
+df$Presion <- factor(df$Presion)
+
+dfs <- df %>%
+  filter(Presion == 'PresionSistolica') %>%
+  pull(Valores)
+
+dfd <- df %>%
+  filter(Presion == 'PresionDiastolica') %>%
+  pull(Valores)
+```
+
+---
+
+## 1. Análisis exploratorio: Presión sistólica vs. presión diastólica
+
+### Resumen estadístico
+
+```{r resumen_presion}
+df %>%
+  group_by(Presion) %>%
+  summarise(n = length(Valores),
+            prom = mean(Valores),
+            ds = sd(Valores),
+            mediana = median(Valores),
+            RIC = IQR(Valores),
+            min = min(Valores),
+            max = max(Valores))
+```
+
+### Distribución comparada
+
+```{r eda_hist_presion}
+df %>%
+  ggplot(aes(x = Valores, fill = Presion)) +
+  geom_histogram(aes(y = after_stat(density)),
+                  position = "identity",
+                  alpha = 0.5,
+                  bins = 25,
+                  color = "white") +
+  geom_density(aes(color = Presion), linewidth = 1, fill = NA) +
+  labs(
+    title = "Distribución de la presión sistólica y diastólica",
+    x = "Presión (mmHg)",
+    y = "Densidad",
+    fill = "Presión",
+    color = "Presión"
+  ) +
+  theme_bw()
+```
+
+```{r eda_box_presion}
+df %>%
+  ggplot(aes(x = Presion, y = Valores, fill = Presion)) +
+  geom_boxplot(alpha = 0.7, outlier.color = "red") +
+  stat_summary(fun = mean, geom = "point", shape = 20, size = 3, color = "black") +
+  labs(
+    title = "Diagrama de cajas: presión sistólica vs. diastólica",
+    x = "",
+    y = "Presión (mmHg)"
+  ) +
+  theme_bw() +
+  theme(legend.position = "none")
+```
+
+**Interpretación.** Se observa que la presión sistólica presenta valores en promedio más altos que la presión diastólica, con una diferencia de medias visualmente clara y sin solapamiento importante entre las dos distribuciones. Ambos grupos tienen 100 observaciones y una dispersión (desviación estándar) similar, lo que sugiere que el supuesto de homogeneidad de varianzas es razonable; esto se verifica formalmente a continuación.
+
+---
+
+## 2. Razón de varianzas (F de Fisher — `var.test()`)
+
+Antes de decidir si se usa la varianza combinada (pooled) o la corrección de Welch en la prueba de diferencia de medias, se debe verificar el supuesto de homogeneidad de varianza. Esto se hace con el teorema de razón de varianzas (F de Fisher), que compara las varianzas muestrales de los dos grupos:
+
+$$
+F_0 = \frac{S_1^2}{S_2^2} \qquad \text{con } gl_1 = n_1-1 \text{ y } gl_2 = n_2-1
+$$
+
+Bajo $H_0: \sigma_1^2 = \sigma_2^2$, el estadístico $F_0$ sigue una distribución F de Fisher con $(n_1-1, n_2-1)$ grados de libertad.
+
+### Salida de `var.test()`
+
+```{r vartest_presion}
+resultado_var <- var.test(x = dfs, y = dfd)
+resultado_var
+```
+
+### Verificación manual (teorema de Fisher)
+
+```{r manual_var_presion}
+# Tamaños de muestra
+n1 <- length(dfs)
+n2 <- length(dfd)
+
+# Varianzas muestrales calculadas desde cero (definición)
+S1 <- sum((dfs - mean(dfs))^2) / (n1 - 1)
+S2 <- sum((dfd - mean(dfd))^2) / (n2 - 1)
+
+# Estadístico F0
+F0 <- S1 / S2
+
+# Grados de libertad
+gl1 <- n1 - 1
+gl2 <- n2 - 1
+
+# p-valor (dos colas, distribución F)
+p_var <- 2 * pf(F0, gl1, gl2, lower.tail = FALSE)
+
+# Intervalo de confianza al 95%
+alfa <- 0.05
+ic_inf_var <- F0 * (1 / qf(1 - alfa/2, gl1, gl2))
+ic_sup_var <- F0 * (1 / qf(alfa/2, gl1, gl2))
+
+tibble(
+  n1, n2, S1, S2, F0, gl1, gl2, p_var, ic_inf_var, ic_sup_var
+)
+```
+
+### Comparación `var.test()` vs. cálculo manual
+
+```{r comparacion_var_presion}
+tibble(
+  Estadístico = c("F", "gl numerador", "gl denominador", "p-valor", "IC 95% inf", "IC 95% sup"),
+  `var.test()` = c(
+    unname(resultado_var$statistic),
+    unname(resultado_var$parameter[1]),
+    unname(resultado_var$parameter[2]),
+    resultado_var$p.value,
+    resultado_var$conf.int[1],
+    resultado_var$conf.int[2]
+  ),
+  `Manual (Fisher)` = c(F0, gl1, gl2, p_var, ic_inf_var, ic_sup_var)
+)
+```
+
+**Interpretación.** El estadístico $F_0$ calculado a mano coincide exactamente con el que entrega `var.test()`, confirmando el teorema de razón de varianzas. Como $F_0 \approx 0.928$ está muy cerca de 1, el p-valor (≈0.71) es alto y el intervalo de confianza contiene al 1, no se rechaza $H_0$: no hay evidencia de que las varianzas de la presión sistólica y diastólica sean diferentes. Esto justifica usar `var.equal = TRUE` en la prueba t de la siguiente sección — es decir, el resultado de este apartado es el que valida el supuesto detrás del pooled variance que se aplica más adelante.
+
+---
+
+## 3. Diferencia de medias con varianzas iguales (t de Student — pooled variance)
+
+Dado que en la sección anterior no se rechazó la homogeneidad de varianzas, es válido usar el estadístico t con varianza combinada (pooled).
+
+$$
+S_p^2 = \frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1+n_2-2}
+$$
+
+$$
+t = \frac{\bar{X}_1 - \bar{X}_2}{S_p\sqrt{\dfrac{1}{n_1}+\dfrac{1}{n_2}}} \qquad \text{con } gl = n_1+n_2-2
+$$
+
+### Salida de `t.test()`
+
+```{r ttest_presion}
+resultado_t <- t.test(x = dfs, y = dfd, var.equal = TRUE, paired = FALSE)
+resultado_t
+```
+
+### Verificación manual (pooled variance)
+
+```{r manual_t_presion}
+# Medias y desviaciones estándar muestrales
+media1 <- mean(dfs)
+media2 <- mean(dfd)
+s1 <- sd(dfs)
+s2 <- sd(dfd)
+
+# Varianza combinada (pooled variance)
+Sp2 <- ((n1 - 1) * s1^2 + (n2 - 1) * s2^2) / (n1 + n2 - 2)
+Sp  <- sqrt(Sp2)
+
+# Error estándar de la diferencia de medias
+SE <- Sp * sqrt(1/n1 + 1/n2)
+
+# Estadístico t
+t_manual <- (media1 - media2) / SE
+
+# Grados de libertad
+gl <- n1 + n2 - 2
+
+# p-valor (dos colas)
+p_manual <- 2 * pt(abs(t_manual), df = gl, lower.tail = FALSE)
+
+# Intervalo de confianza al 95%
+t_critico <- qt(0.975, df = gl)
+ic_inf <- (media1 - media2) - t_critico * SE
+ic_sup <- (media1 - media2) + t_critico * SE
+
+tibble(
+  n1, n2, media1, media2, s1, s2,
+  Sp2, Sp, SE, gl, t_manual, p_manual,
+  ic_inf, ic_sup
+)
+```
+
+### Comparación `t.test()` vs. cálculo manual
+
+```{r comparacion_t_presion}
+tibble(
+  Estadístico = c("t", "gl", "p-valor", "IC 95% inf", "IC 95% sup"),
+  `t.test()` = c(
+    unname(resultado_t$statistic),
+    unname(resultado_t$parameter),
+    resultado_t$p.value,
+    resultado_t$conf.int[1],
+    resultado_t$conf.int[2]
+  ),
+  `Manual (pooled)` = c(t_manual, gl, p_manual, ic_inf, ic_sup)
+)
+```
+
+**Interpretación.** Los valores calculados a mano coinciden con los que entrega `t.test(var.equal = TRUE)`, confirmando que la función internamente aplica el teorema de la varianza combinada (pooled variance). El estadístico t obtenido es muy grande y el p-valor es prácticamente cero, por lo que se rechaza la hipótesis nula, existe una diferencia significativa entre la media de la presión sistólica y la presión diastólica.
+
+---
+
+## 4. Diferencia de medias con distribución normal (z)
+
+Cuando el tamaño de muestra es suficientemente grande (como aquí, con $n_1 = n_2 = 100$), o cuando se asume que las varianzas poblacionales son conocidas, la diferencia de medias se puede evaluar con el estadístico z, usando el mismo principio del error estándar combinado, pero comparando contra la distribución normal estándar en lugar de la t:
+
+$$
+z = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}}
+$$
+
+En la práctica, al no conocer $\sigma_1^2$ y $\sigma_2^2$, se aproximan con las varianzas muestrales $S_1^2$ y $S_2^2$.
+
+```{r manual_z_presion}
+# Error estándar (aproximación con varianzas muestrales, sin pooled)
+SE_z <- sqrt(s1^2/n1 + s2^2/n2)
+
+# Estadístico z
+z_manual <- (media1 - media2) / SE_z
+
+# p-valor con la normal estándar (dos colas)
+p_z <- 2 * pnorm(abs(z_manual), lower.tail = FALSE)
+
+# Intervalo de confianza al 95%
+z_critico <- qnorm(0.975)
+ic_inf_z <- (media1 - media2) - z_critico * SE_z
+ic_sup_z <- (media1 - media2) + z_critico * SE_z
+
+tibble(
+  SE_z, z_manual, p_z, ic_inf_z, ic_sup_z
+)
+```
+
+### Comparación t vs. z
+
+```{r comparacion_tz_presion}
+tibble(
+  Estadístico = c("Estadístico", "p-valor", "IC 95% inf", "IC 95% sup"),
+  `t (pooled)` = c(t_manual, p_manual, ic_inf, ic_sup),
+  `z (normal)` = c(z_manual, p_z, ic_inf_z, ic_sup_z)
+)
+```
+
+**Interpretación.** Al tener un tamaño de muestra grande ($n=100$ en cada grupo), el estadístico z y el estadístico t son prácticamente idénticos, y ambas pruebas llevan a la misma conclusión: se rechaza $H_0$ y se confirma que la presión sistólica es en promedio significativamente mayor que la presión diastólica. La diferencia entre ambos métodos radica en que t usa la varianza combinada (pooled) y la distribución t con $gl = n_1+n_2-2$, mientras que z usa las varianzas muestrales por separado y la distribución normal estándar; con muestras grandes ambas distribuciones convergen, por lo que los resultados son prácticamente equivalentes.

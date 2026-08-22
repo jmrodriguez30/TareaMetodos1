@@ -58,7 +58,7 @@ Vamos a convertir la variable 'ocen_proximity' en un factor
 ```{r factorocean}
 df$ocean_proximity <- factor(df$ocean_proximity)
 ```
-#Analisis exploratorio de median_house_value (Trget)
+**Análisis exploratorio de median_house_value (Target)**
 Realicemos el resumen estadistico de la variable
 ```{r median_house}
 df %>% summarise(n = length(median_house_value),
@@ -113,7 +113,7 @@ df %>%
   
 
 ```
-#Analisis independientes
+**Análisis independientes**
 ```{r}
 resumen_numericas <- df %>%
   select(where(is.numeric), -median_house_value) %>%
@@ -256,7 +256,7 @@ ggplot(tabla_ocean_b, aes(x = reorder(ocean_proximity, -Frecuencia), y = Frecuen
 
 ```
 
-## Analisis exploratorio bivariado
+# Analisis exploratorio bivariado
 
 Antes de revisar cada diagrama, calculamos de una vez las correlaciones de Pearson entre todas las variables numéricas independientes y `median_house_value`, junto con una clasificación automática de su fuerza y dirección (escala de Cohen). Así podemos referenciar estos valores debajo de cada gráfico sin recalcular nada a mano.
 
@@ -332,13 +332,13 @@ df %>%
                  asimetria = skewness(median_house_value),
                  curtosis = kurtosis(median_house_value))
 ```
-## Paquete GGally
+# Paquete GGally
 ```{r gally} 
 df %>% 
   ggpairs()
 ```
 
-## Diagramas de dispersión de las variables independientes
+# Diagramas de dispersión de las variables independientes
 
 A continuación, cada diagrama va seguido de su interpretación, considerando tres criterios: **tendencia lineal** (forma de la nube de puntos y de la recta de ajuste), **presencia de valores atípicos** (dispersión y puntos alejados del patrón general) y **grado de asociación** (coeficiente de correlación de Pearson, r, calculado arriba).
 

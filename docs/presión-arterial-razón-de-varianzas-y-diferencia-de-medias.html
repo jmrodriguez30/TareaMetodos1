@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+  <meta charset="utf-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Chapter 8 Presión arterial: Razón de varianzas y Diferencia de medias | Tarea 1 Metodos Estadisticos</title>
+  <meta name="description" content="Chapter 8 Presión arterial: Razón de varianzas y Diferencia de medias | Tarea 1 Metodos Estadisticos" />
+  <meta name="generator" content="bookdown 0.47 and GitBook 2.6.7" />
+
+  <meta property="og:title" content="Chapter 8 Presión arterial: Razón de varianzas y Diferencia de medias | Tarea 1 Metodos Estadisticos" />
+  <meta property="og:type" content="book" />
+  
+  
+  
+
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chapter 8 Presión arterial: Razón de varianzas y Diferencia de medias | Tarea 1 Metodos Estadisticos" />
+  
+  
+  
+
+<meta name="author" content="Sergio Cuello y Juan Rodriguez" />
+
+
+
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  
+  
+<link rel="prev" href="applications.html"/>
+<link rel="next" href="final-words.html"/>
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.6/dist/fuse.min.js"></script>
+<link href="libs/gitbook-2.6.7/css/style.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-table.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-bookdown.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-highlight.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-search.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-fontsettings.css" rel="stylesheet" />
+<link href="libs/gitbook-2.6.7/css/plugin-clipboard.css" rel="stylesheet" />
+
+
+
+
+
+
+
+
+<link href="libs/anchor-sections-1.1.0/anchor-sections.css" rel="stylesheet" />
+<link href="libs/anchor-sections-1.1.0/anchor-sections-hash.css" rel="stylesheet" />
+<script src="libs/anchor-sections-1.1.0/anchor-sections.js"></script>
+
+
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+
+<style type="text/css">
+  
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+</style>
+
+<link rel="stylesheet" href="style.css" type="text/css" />
+</head>
+
+<body>
+
+
+
+  <div class="book without-animation with-summary font-size-2 font-family-1" data-basepath=".">
+
+    <div class="book-summary">
+      <nav role="navigation">
+
+<ul class="summary">
+<li><a href="./">A Minimal Book Example</a></li>
+
+<li class="divider"></li>
+<li class="chapter" data-level="1" data-path="index.html"><a href="index.html"><i class="fa fa-check"></i><b>1</b> Analisis exploratorio bivariado</a></li>
+<li class="chapter" data-level="2" data-path="paquete-ggally.html"><a href="paquete-ggally.html"><i class="fa fa-check"></i><b>2</b> Paquete GGally</a></li>
+<li class="chapter" data-level="3" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html"><i class="fa fa-check"></i><b>3</b> Diagramas de dispersión de las variables independientes</a>
+<ul>
+<li class="chapter" data-level="3.0.1" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html#edad-media-de-las-viviendas"><i class="fa fa-check"></i><b>3.0.1</b> Edad media de las viviendas</a></li>
+<li class="chapter" data-level="3.0.2" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html#habitaciones-totales"><i class="fa fa-check"></i><b>3.0.2</b> Habitaciones totales</a></li>
+<li class="chapter" data-level="3.0.3" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html#dormitorios-totales"><i class="fa fa-check"></i><b>3.0.3</b> Dormitorios totales</a></li>
+<li class="chapter" data-level="3.0.4" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html#poblaci%C3%B3n"><i class="fa fa-check"></i><b>3.0.4</b> Población</a></li>
+<li class="chapter" data-level="3.0.5" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html#n%C3%BAmero-de-hogares"><i class="fa fa-check"></i><b>3.0.5</b> Número de hogares</a></li>
+<li class="chapter" data-level="3.0.6" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html#latitud"><i class="fa fa-check"></i><b>3.0.6</b> Latitud</a></li>
+<li class="chapter" data-level="3.0.7" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html#longitud"><i class="fa fa-check"></i><b>3.0.7</b> Longitud</a></li>
+<li class="chapter" data-level="3.0.8" data-path="diagramas-de-dispersión-de-las-variables-independientes.html"><a href="diagramas-de-dispersión-de-las-variables-independientes.html#s%C3%ADntesis-general"><i class="fa fa-check"></i><b>3.0.8</b> Síntesis general</a></li>
+</ul></li>
+<li class="chapter" data-level="4" data-path="intro.html"><a href="intro.html"><i class="fa fa-check"></i><b>4</b> Introduction</a></li>
+<li class="chapter" data-level="5" data-path="literature.html"><a href="literature.html"><i class="fa fa-check"></i><b>5</b> Literature</a></li>
+<li class="chapter" data-level="6" data-path="methods.html"><a href="methods.html"><i class="fa fa-check"></i><b>6</b> Methods</a>
+<ul>
+<li class="chapter" data-level="6.1" data-path="methods.html"><a href="methods.html#math-example"><i class="fa fa-check"></i><b>6.1</b> math example</a></li>
+</ul></li>
+<li class="chapter" data-level="7" data-path="applications.html"><a href="applications.html"><i class="fa fa-check"></i><b>7</b> Applications</a>
+<ul>
+<li class="chapter" data-level="7.1" data-path="applications.html"><a href="applications.html#example-one"><i class="fa fa-check"></i><b>7.1</b> Example one</a></li>
+<li class="chapter" data-level="7.2" data-path="applications.html"><a href="applications.html#example-two"><i class="fa fa-check"></i><b>7.2</b> Example two</a></li>
+</ul></li>
+<li class="chapter" data-level="8" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><i class="fa fa-check"></i><b>8</b> Presión arterial: Razón de varianzas y Diferencia de medias</a>
+<ul>
+<li class="chapter" data-level="8.1" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#datos"><i class="fa fa-check"></i><b>8.1</b> Datos</a></li>
+<li class="chapter" data-level="8.2" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#an%C3%A1lisis-exploratorio-presi%C3%B3n-sist%C3%B3lica-vs.-presi%C3%B3n-diast%C3%B3lica"><i class="fa fa-check"></i><b>8.2</b> 1. Análisis exploratorio: Presión sistólica vs. presión diastólica</a>
+<ul>
+<li class="chapter" data-level="8.2.1" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#resumen-estad%C3%ADstico"><i class="fa fa-check"></i><b>8.2.1</b> Resumen estadístico</a></li>
+<li class="chapter" data-level="8.2.2" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#distribuci%C3%B3n-comparada"><i class="fa fa-check"></i><b>8.2.2</b> Distribución comparada</a></li>
+</ul></li>
+<li class="chapter" data-level="8.3" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#raz%C3%B3n-de-varianzas-f-de-fisher-var.test"><i class="fa fa-check"></i><b>8.3</b> 2. Razón de varianzas (F de Fisher — <code>var.test()</code>)</a>
+<ul>
+<li class="chapter" data-level="8.3.1" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#salida-de-var.test"><i class="fa fa-check"></i><b>8.3.1</b> Salida de <code>var.test()</code></a></li>
+<li class="chapter" data-level="8.3.2" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#verificaci%C3%B3n-manual-teorema-de-fisher"><i class="fa fa-check"></i><b>8.3.2</b> Verificación manual (teorema de Fisher)</a></li>
+<li class="chapter" data-level="8.3.3" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#comparaci%C3%B3n-var.test-vs.-c%C3%A1lculo-manual"><i class="fa fa-check"></i><b>8.3.3</b> Comparación <code>var.test()</code> vs. cálculo manual</a></li>
+</ul></li>
+<li class="chapter" data-level="8.4" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#diferencia-de-medias-con-varianzas-iguales-t-de-student-pooled-variance"><i class="fa fa-check"></i><b>8.4</b> 3. Diferencia de medias con varianzas iguales (t de Student — pooled variance)</a>
+<ul>
+<li class="chapter" data-level="8.4.1" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#salida-de-t.test"><i class="fa fa-check"></i><b>8.4.1</b> Salida de <code>t.test()</code></a></li>
+<li class="chapter" data-level="8.4.2" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#verificaci%C3%B3n-manual-pooled-variance"><i class="fa fa-check"></i><b>8.4.2</b> Verificación manual (pooled variance)</a></li>
+<li class="chapter" data-level="8.4.3" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#comparaci%C3%B3n-t.test-vs.-c%C3%A1lculo-manual"><i class="fa fa-check"></i><b>8.4.3</b> Comparación <code>t.test()</code> vs. cálculo manual</a></li>
+</ul></li>
+<li class="chapter" data-level="8.5" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#diferencia-de-medias-con-distribuci%C3%B3n-normal-z"><i class="fa fa-check"></i><b>8.5</b> 4. Diferencia de medias con distribución normal (z)</a>
+<ul>
+<li class="chapter" data-level="8.5.1" data-path="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#comparaci%C3%B3n-t-vs.-z"><i class="fa fa-check"></i><b>8.5.1</b> Comparación t vs. z</a></li>
+</ul></li>
+</ul></li>
+<li class="chapter" data-level="9" data-path="final-words.html"><a href="final-words.html"><i class="fa fa-check"></i><b>9</b> Final Words</a></li>
+<li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
+<li class="divider"></li>
+<li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
+
+</ul>
+
+      </nav>
+    </div>
+
+    <div class="book-body">
+      <div class="body-inner">
+        <div class="book-header" role="navigation">
+          <h1>
+            <i class="fa fa-circle-o-notch fa-spin"></i><a href="./">Tarea 1 Metodos Estadisticos</a>
+          </h1>
+        </div>
+
+        <div class="page-wrapper" tabindex="-1" role="main">
+          <div class="page-inner">
+
+            <section class="normal" id="section-">
+<div id="presión-arterial-razón-de-varianzas-y-diferencia-de-medias" class="section level1 hasAnchor" number="8">
+<h1><span class="header-section-number">Chapter 8</span> Presión arterial: Razón de varianzas y Diferencia de medias<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#presi%C3%B3n-arterial-raz%C3%B3n-de-varianzas-y-diferencia-de-medias" class="anchor-section" aria-label="Anchor link to header"></a></h1>
+<p><em>Sergio Cuello y Juan Rodriguez</em></p>
+<p><em>2026-08-20</em></p>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb49-1" tabindex="-1"></a><span class="fu">library</span>(readxl)</span>
+<span id="cb49-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb49-2" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span></code></pre></div>
+<div id="datos" class="section level2 hasAnchor" number="8.1">
+<h2><span class="header-section-number">8.1</span> Datos<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#datos" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Se cargan los datos de presión (sistólica y diastólica) desde el archivo <code>datos_medicos.xlsx</code>.</p>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-1" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">read_excel</span>(<span class="st">&quot;datos_medicos.xlsx&quot;</span>)</span>
+<span id="cb50-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-2" tabindex="-1"></a>df<span class="sc">$</span>Presion <span class="ot">&lt;-</span> <span class="fu">factor</span>(df<span class="sc">$</span>Presion)</span>
+<span id="cb50-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-3" tabindex="-1"></a></span>
+<span id="cb50-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-4" tabindex="-1"></a>dfs <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb50-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-5" tabindex="-1"></a>  <span class="fu">filter</span>(Presion <span class="sc">==</span> <span class="st">&#39;PresionSistolica&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb50-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-6" tabindex="-1"></a>  <span class="fu">pull</span>(Valores)</span>
+<span id="cb50-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-7" tabindex="-1"></a></span>
+<span id="cb50-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-8" tabindex="-1"></a>dfd <span class="ot">&lt;-</span> df <span class="sc">%&gt;%</span></span>
+<span id="cb50-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-9" tabindex="-1"></a>  <span class="fu">filter</span>(Presion <span class="sc">==</span> <span class="st">&#39;PresionDiastolica&#39;</span>) <span class="sc">%&gt;%</span></span>
+<span id="cb50-10"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb50-10" tabindex="-1"></a>  <span class="fu">pull</span>(Valores)</span></code></pre></div>
+<hr />
+</div>
+<div id="análisis-exploratorio-presión-sistólica-vs.-presión-diastólica" class="section level2 hasAnchor" number="8.2">
+<h2><span class="header-section-number">8.2</span> 1. Análisis exploratorio: Presión sistólica vs. presión diastólica<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#an%C3%A1lisis-exploratorio-presi%C3%B3n-sist%C3%B3lica-vs.-presi%C3%B3n-diast%C3%B3lica" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<div id="resumen-estadístico" class="section level3 hasAnchor" number="8.2.1">
+<h3><span class="header-section-number">8.2.1</span> Resumen estadístico<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#resumen-estad%C3%ADstico" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb51-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-2" tabindex="-1"></a>  <span class="fu">group_by</span>(Presion) <span class="sc">%&gt;%</span></span>
+<span id="cb51-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-3" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">n =</span> <span class="fu">length</span>(Valores),</span>
+<span id="cb51-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-4" tabindex="-1"></a>            <span class="at">prom =</span> <span class="fu">mean</span>(Valores),</span>
+<span id="cb51-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-5" tabindex="-1"></a>            <span class="at">ds =</span> <span class="fu">sd</span>(Valores),</span>
+<span id="cb51-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-6" tabindex="-1"></a>            <span class="at">mediana =</span> <span class="fu">median</span>(Valores),</span>
+<span id="cb51-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-7" tabindex="-1"></a>            <span class="at">RIC =</span> <span class="fu">IQR</span>(Valores),</span>
+<span id="cb51-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-8" tabindex="-1"></a>            <span class="at">min =</span> <span class="fu">min</span>(Valores),</span>
+<span id="cb51-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb51-9" tabindex="-1"></a>            <span class="at">max =</span> <span class="fu">max</span>(Valores))</span></code></pre></div>
+<pre><code>## # A tibble: 2 × 8
+##   Presion               n  prom    ds mediana   RIC   min   max
+##   &lt;fct&gt;             &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+## 1 PresionDiastolica   100  78.9  9.48    77.8  12.4  59.9  112.
+## 2 PresionSistolica    100 121.   9.13   121.   11.9  96.9  142.</code></pre>
+</div>
+<div id="distribución-comparada" class="section level3 hasAnchor" number="8.2.2">
+<h3><span class="header-section-number">8.2.2</span> Distribución comparada<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#distribuci%C3%B3n-comparada" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb53-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Valores, <span class="at">fill =</span> Presion)) <span class="sc">+</span></span>
+<span id="cb53-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-3" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="fu">aes</span>(<span class="at">y =</span> <span class="fu">after_stat</span>(density)),</span>
+<span id="cb53-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-4" tabindex="-1"></a>                  <span class="at">position =</span> <span class="st">&quot;identity&quot;</span>,</span>
+<span id="cb53-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-5" tabindex="-1"></a>                  <span class="at">alpha =</span> <span class="fl">0.5</span>,</span>
+<span id="cb53-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-6" tabindex="-1"></a>                  <span class="at">bins =</span> <span class="dv">25</span>,</span>
+<span id="cb53-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-7" tabindex="-1"></a>                  <span class="at">color =</span> <span class="st">&quot;white&quot;</span>) <span class="sc">+</span></span>
+<span id="cb53-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-8" tabindex="-1"></a>  <span class="fu">geom_density</span>(<span class="fu">aes</span>(<span class="at">color =</span> Presion), <span class="at">linewidth =</span> <span class="dv">1</span>, <span class="at">fill =</span> <span class="cn">NA</span>) <span class="sc">+</span></span>
+<span id="cb53-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-9" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb53-10"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-10" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Distribución de la presión sistólica y diastólica&quot;</span>,</span>
+<span id="cb53-11"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-11" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;Presión (mmHg)&quot;</span>,</span>
+<span id="cb53-12"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-12" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Densidad&quot;</span>,</span>
+<span id="cb53-13"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-13" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">&quot;Presión&quot;</span>,</span>
+<span id="cb53-14"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-14" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">&quot;Presión&quot;</span></span>
+<span id="cb53-15"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-15" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb53-16"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb53-16" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/eda_hist_presion-1.png" width="672" /></p>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-1" tabindex="-1"></a>df <span class="sc">%&gt;%</span></span>
+<span id="cb54-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-2" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Presion, <span class="at">y =</span> Valores, <span class="at">fill =</span> Presion)) <span class="sc">+</span></span>
+<span id="cb54-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-3" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">alpha =</span> <span class="fl">0.7</span>, <span class="at">outlier.color =</span> <span class="st">&quot;red&quot;</span>) <span class="sc">+</span></span>
+<span id="cb54-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-4" tabindex="-1"></a>  <span class="fu">stat_summary</span>(<span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">&quot;point&quot;</span>, <span class="at">shape =</span> <span class="dv">20</span>, <span class="at">size =</span> <span class="dv">3</span>, <span class="at">color =</span> <span class="st">&quot;black&quot;</span>) <span class="sc">+</span></span>
+<span id="cb54-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-5" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb54-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-6" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">&quot;Diagrama de cajas: presión sistólica vs. diastólica&quot;</span>,</span>
+<span id="cb54-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-7" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">&quot;&quot;</span>,</span>
+<span id="cb54-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-8" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">&quot;Presión (mmHg)&quot;</span></span>
+<span id="cb54-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-9" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb54-10"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-10" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb54-11"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb54-11" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">&quot;none&quot;</span>)</span></code></pre></div>
+<p><img src="bookdown-demo_files/figure-html/eda_box_presion-1.png" width="672" /></p>
+<p><strong>Interpretación.</strong> Se observa que la presión sistólica presenta valores en promedio más altos que la presión diastólica, con una diferencia de medias visualmente clara y sin solapamiento importante entre las dos distribuciones. Ambos grupos tienen 100 observaciones y una dispersión (desviación estándar) similar, lo que sugiere que el supuesto de homogeneidad de varianzas es razonable; esto se verifica formalmente a continuación.</p>
+<hr />
+</div>
+</div>
+<div id="razón-de-varianzas-f-de-fisher-var.test" class="section level2 hasAnchor" number="8.3">
+<h2><span class="header-section-number">8.3</span> 2. Razón de varianzas (F de Fisher — <code>var.test()</code>)<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#raz%C3%B3n-de-varianzas-f-de-fisher-var.test" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Antes de decidir si se usa la varianza combinada (pooled) o la corrección de Welch en la prueba de diferencia de medias, se debe verificar el supuesto de homogeneidad de varianza. Esto se hace con el teorema de razón de varianzas (F de Fisher), que compara las varianzas muestrales de los dos grupos:</p>
+<p><span class="math display">\[
+F_0 = \frac{S_1^2}{S_2^2} \qquad \text{con } gl_1 = n_1-1 \text{ y } gl_2 = n_2-1
+\]</span></p>
+<p>Bajo <span class="math inline">\(H_0: \sigma_1^2 = \sigma_2^2\)</span>, el estadístico <span class="math inline">\(F_0\)</span> sigue una distribución F de Fisher con <span class="math inline">\((n_1-1, n_2-1)\)</span> grados de libertad.</p>
+<div id="salida-de-var.test" class="section level3 hasAnchor" number="8.3.1">
+<h3><span class="header-section-number">8.3.1</span> Salida de <code>var.test()</code><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#salida-de-var.test" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb55-1" tabindex="-1"></a>resultado_var <span class="ot">&lt;-</span> <span class="fu">var.test</span>(<span class="at">x =</span> dfs, <span class="at">y =</span> dfd)</span>
+<span id="cb55-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb55-2" tabindex="-1"></a>resultado_var</span></code></pre></div>
+<pre><code>## 
+##  F test to compare two variances
+## 
+## data:  dfs and dfd
+## F = 0.92784, num df = 99, denom df = 99, p-value = 0.7102
+## alternative hypothesis: true ratio of variances is not equal to 1
+## 95 percent confidence interval:
+##  0.6242897 1.3789878
+## sample estimates:
+## ratio of variances 
+##          0.9278405</code></pre>
+</div>
+<div id="verificación-manual-teorema-de-fisher" class="section level3 hasAnchor" number="8.3.2">
+<h3><span class="header-section-number">8.3.2</span> Verificación manual (teorema de Fisher)<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#verificaci%C3%B3n-manual-teorema-de-fisher" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-1" tabindex="-1"></a><span class="co"># Tamaños de muestra</span></span>
+<span id="cb57-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-2" tabindex="-1"></a>n1 <span class="ot">&lt;-</span> <span class="fu">length</span>(dfs)</span>
+<span id="cb57-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-3" tabindex="-1"></a>n2 <span class="ot">&lt;-</span> <span class="fu">length</span>(dfd)</span>
+<span id="cb57-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-4" tabindex="-1"></a></span>
+<span id="cb57-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-5" tabindex="-1"></a><span class="co"># Varianzas muestrales calculadas desde cero (definición)</span></span>
+<span id="cb57-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-6" tabindex="-1"></a>S1 <span class="ot">&lt;-</span> <span class="fu">sum</span>((dfs <span class="sc">-</span> <span class="fu">mean</span>(dfs))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (n1 <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb57-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-7" tabindex="-1"></a>S2 <span class="ot">&lt;-</span> <span class="fu">sum</span>((dfd <span class="sc">-</span> <span class="fu">mean</span>(dfd))<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (n2 <span class="sc">-</span> <span class="dv">1</span>)</span>
+<span id="cb57-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-8" tabindex="-1"></a></span>
+<span id="cb57-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-9" tabindex="-1"></a><span class="co"># Estadístico F0</span></span>
+<span id="cb57-10"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-10" tabindex="-1"></a>F0 <span class="ot">&lt;-</span> S1 <span class="sc">/</span> S2</span>
+<span id="cb57-11"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-11" tabindex="-1"></a></span>
+<span id="cb57-12"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-12" tabindex="-1"></a><span class="co"># Grados de libertad</span></span>
+<span id="cb57-13"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-13" tabindex="-1"></a>gl1 <span class="ot">&lt;-</span> n1 <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb57-14"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-14" tabindex="-1"></a>gl2 <span class="ot">&lt;-</span> n2 <span class="sc">-</span> <span class="dv">1</span></span>
+<span id="cb57-15"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-15" tabindex="-1"></a></span>
+<span id="cb57-16"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-16" tabindex="-1"></a><span class="co"># p-valor (dos colas, distribución F)</span></span>
+<span id="cb57-17"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-17" tabindex="-1"></a>p_var <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pf</span>(F0, gl1, gl2, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb57-18"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-18" tabindex="-1"></a></span>
+<span id="cb57-19"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-19" tabindex="-1"></a><span class="co"># Intervalo de confianza al 95%</span></span>
+<span id="cb57-20"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-20" tabindex="-1"></a>alfa <span class="ot">&lt;-</span> <span class="fl">0.05</span></span>
+<span id="cb57-21"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-21" tabindex="-1"></a>ic_inf_var <span class="ot">&lt;-</span> F0 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> <span class="fu">qf</span>(<span class="dv">1</span> <span class="sc">-</span> alfa<span class="sc">/</span><span class="dv">2</span>, gl1, gl2))</span>
+<span id="cb57-22"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-22" tabindex="-1"></a>ic_sup_var <span class="ot">&lt;-</span> F0 <span class="sc">*</span> (<span class="dv">1</span> <span class="sc">/</span> <span class="fu">qf</span>(alfa<span class="sc">/</span><span class="dv">2</span>, gl1, gl2))</span>
+<span id="cb57-23"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-23" tabindex="-1"></a></span>
+<span id="cb57-24"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-24" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb57-25"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-25" tabindex="-1"></a>  n1, n2, S1, S2, F0, gl1, gl2, p_var, ic_inf_var, ic_sup_var</span>
+<span id="cb57-26"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb57-26" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 10
+##      n1    n2    S1    S2    F0   gl1   gl2 p_var ic_inf_var ic_sup_var
+##   &lt;int&gt; &lt;int&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;
+## 1   100   100  83.3  89.8 0.928    99    99  1.29      0.624       1.38</code></pre>
+</div>
+<div id="comparación-var.test-vs.-cálculo-manual" class="section level3 hasAnchor" number="8.3.3">
+<h3><span class="header-section-number">8.3.3</span> Comparación <code>var.test()</code> vs. cálculo manual<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#comparaci%C3%B3n-var.test-vs.-c%C3%A1lculo-manual" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-1" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb59-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-2" tabindex="-1"></a>  Estadístico <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;F&quot;</span>, <span class="st">&quot;gl numerador&quot;</span>, <span class="st">&quot;gl denominador&quot;</span>, <span class="st">&quot;p-valor&quot;</span>, <span class="st">&quot;IC 95% inf&quot;</span>, <span class="st">&quot;IC 95% sup&quot;</span>),</span>
+<span id="cb59-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-3" tabindex="-1"></a>  <span class="st">`</span><span class="at">var.test()</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb59-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-4" tabindex="-1"></a>    <span class="fu">unname</span>(resultado_var<span class="sc">$</span>statistic),</span>
+<span id="cb59-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-5" tabindex="-1"></a>    <span class="fu">unname</span>(resultado_var<span class="sc">$</span>parameter[<span class="dv">1</span>]),</span>
+<span id="cb59-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-6" tabindex="-1"></a>    <span class="fu">unname</span>(resultado_var<span class="sc">$</span>parameter[<span class="dv">2</span>]),</span>
+<span id="cb59-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-7" tabindex="-1"></a>    resultado_var<span class="sc">$</span>p.value,</span>
+<span id="cb59-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-8" tabindex="-1"></a>    resultado_var<span class="sc">$</span>conf.int[<span class="dv">1</span>],</span>
+<span id="cb59-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-9" tabindex="-1"></a>    resultado_var<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
+<span id="cb59-10"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-10" tabindex="-1"></a>  ),</span>
+<span id="cb59-11"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-11" tabindex="-1"></a>  <span class="st">`</span><span class="at">Manual (Fisher)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(F0, gl1, gl2, p_var, ic_inf_var, ic_sup_var)</span>
+<span id="cb59-12"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb59-12" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## # A tibble: 6 × 3
+##   Estadístico    `var.test()` `Manual (Fisher)`
+##   &lt;chr&gt;                 &lt;dbl&gt;             &lt;dbl&gt;
+## 1 F                     0.928             0.928
+## 2 gl numerador         99                99    
+## 3 gl denominador       99                99    
+## 4 p-valor               0.710             1.29 
+## 5 IC 95% inf            0.624             0.624
+## 6 IC 95% sup            1.38              1.38</code></pre>
+<p><strong>Interpretación.</strong> El estadístico <span class="math inline">\(F_0\)</span> calculado a mano coincide exactamente con el que entrega <code>var.test()</code>, confirmando el teorema de razón de varianzas. Como <span class="math inline">\(F_0 \approx 0.928\)</span> está muy cerca de 1, el p-valor (≈0.71) es alto y el intervalo de confianza contiene al 1, no se rechaza <span class="math inline">\(H_0\)</span>: no hay evidencia de que las varianzas de la presión sistólica y diastólica sean diferentes. Esto justifica usar <code>var.equal = TRUE</code> en la prueba t de la siguiente sección — es decir, el resultado de este apartado es el que valida el supuesto detrás del pooled variance que se aplica más adelante.</p>
+<hr />
+</div>
+</div>
+<div id="diferencia-de-medias-con-varianzas-iguales-t-de-student-pooled-variance" class="section level2 hasAnchor" number="8.4">
+<h2><span class="header-section-number">8.4</span> 3. Diferencia de medias con varianzas iguales (t de Student — pooled variance)<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#diferencia-de-medias-con-varianzas-iguales-t-de-student-pooled-variance" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Dado que en la sección anterior no se rechazó la homogeneidad de varianzas, es válido usar el estadístico t con varianza combinada (pooled).</p>
+<p><span class="math display">\[
+S_p^2 = \frac{(n_1-1)S_1^2 + (n_2-1)S_2^2}{n_1+n_2-2}
+\]</span></p>
+<p><span class="math display">\[
+t = \frac{\bar{X}_1 - \bar{X}_2}{S_p\sqrt{\dfrac{1}{n_1}+\dfrac{1}{n_2}}} \qquad \text{con } gl = n_1+n_2-2
+\]</span></p>
+<div id="salida-de-t.test" class="section level3 hasAnchor" number="8.4.1">
+<h3><span class="header-section-number">8.4.1</span> Salida de <code>t.test()</code><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#salida-de-t.test" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb61-1" tabindex="-1"></a>resultado_t <span class="ot">&lt;-</span> <span class="fu">t.test</span>(<span class="at">x =</span> dfs, <span class="at">y =</span> dfd, <span class="at">var.equal =</span> <span class="cn">TRUE</span>, <span class="at">paired =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb61-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb61-2" tabindex="-1"></a>resultado_t</span></code></pre></div>
+<pre><code>## 
+##  Two Sample t-test
+## 
+## data:  dfs and dfd
+## t = 31.888, df = 198, p-value &lt; 2.2e-16
+## alternative hypothesis: true difference in means is not equal to 0
+## 95 percent confidence interval:
+##  39.36328 44.55275
+## sample estimates:
+## mean of x mean of y 
+## 120.90406  78.94604</code></pre>
+</div>
+<div id="verificación-manual-pooled-variance" class="section level3 hasAnchor" number="8.4.2">
+<h3><span class="header-section-number">8.4.2</span> Verificación manual (pooled variance)<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#verificaci%C3%B3n-manual-pooled-variance" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-1" tabindex="-1"></a><span class="co"># Medias y desviaciones estándar muestrales</span></span>
+<span id="cb63-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-2" tabindex="-1"></a>media1 <span class="ot">&lt;-</span> <span class="fu">mean</span>(dfs)</span>
+<span id="cb63-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-3" tabindex="-1"></a>media2 <span class="ot">&lt;-</span> <span class="fu">mean</span>(dfd)</span>
+<span id="cb63-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-4" tabindex="-1"></a>s1 <span class="ot">&lt;-</span> <span class="fu">sd</span>(dfs)</span>
+<span id="cb63-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-5" tabindex="-1"></a>s2 <span class="ot">&lt;-</span> <span class="fu">sd</span>(dfd)</span>
+<span id="cb63-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-6" tabindex="-1"></a></span>
+<span id="cb63-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-7" tabindex="-1"></a><span class="co"># Varianza combinada (pooled variance)</span></span>
+<span id="cb63-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-8" tabindex="-1"></a>Sp2 <span class="ot">&lt;-</span> ((n1 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s1<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> (n2 <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> s2<span class="sc">^</span><span class="dv">2</span>) <span class="sc">/</span> (n1 <span class="sc">+</span> n2 <span class="sc">-</span> <span class="dv">2</span>)</span>
+<span id="cb63-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-9" tabindex="-1"></a>Sp  <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(Sp2)</span>
+<span id="cb63-10"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-10" tabindex="-1"></a></span>
+<span id="cb63-11"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-11" tabindex="-1"></a><span class="co"># Error estándar de la diferencia de medias</span></span>
+<span id="cb63-12"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-12" tabindex="-1"></a>SE <span class="ot">&lt;-</span> Sp <span class="sc">*</span> <span class="fu">sqrt</span>(<span class="dv">1</span><span class="sc">/</span>n1 <span class="sc">+</span> <span class="dv">1</span><span class="sc">/</span>n2)</span>
+<span id="cb63-13"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-13" tabindex="-1"></a></span>
+<span id="cb63-14"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-14" tabindex="-1"></a><span class="co"># Estadístico t</span></span>
+<span id="cb63-15"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-15" tabindex="-1"></a>t_manual <span class="ot">&lt;-</span> (media1 <span class="sc">-</span> media2) <span class="sc">/</span> SE</span>
+<span id="cb63-16"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-16" tabindex="-1"></a></span>
+<span id="cb63-17"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-17" tabindex="-1"></a><span class="co"># Grados de libertad</span></span>
+<span id="cb63-18"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-18" tabindex="-1"></a>gl <span class="ot">&lt;-</span> n1 <span class="sc">+</span> n2 <span class="sc">-</span> <span class="dv">2</span></span>
+<span id="cb63-19"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-19" tabindex="-1"></a></span>
+<span id="cb63-20"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-20" tabindex="-1"></a><span class="co"># p-valor (dos colas)</span></span>
+<span id="cb63-21"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-21" tabindex="-1"></a>p_manual <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pt</span>(<span class="fu">abs</span>(t_manual), <span class="at">df =</span> gl, <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb63-22"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-22" tabindex="-1"></a></span>
+<span id="cb63-23"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-23" tabindex="-1"></a><span class="co"># Intervalo de confianza al 95%</span></span>
+<span id="cb63-24"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-24" tabindex="-1"></a>t_critico <span class="ot">&lt;-</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, <span class="at">df =</span> gl)</span>
+<span id="cb63-25"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-25" tabindex="-1"></a>ic_inf <span class="ot">&lt;-</span> (media1 <span class="sc">-</span> media2) <span class="sc">-</span> t_critico <span class="sc">*</span> SE</span>
+<span id="cb63-26"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-26" tabindex="-1"></a>ic_sup <span class="ot">&lt;-</span> (media1 <span class="sc">-</span> media2) <span class="sc">+</span> t_critico <span class="sc">*</span> SE</span>
+<span id="cb63-27"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-27" tabindex="-1"></a></span>
+<span id="cb63-28"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-28" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb63-29"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-29" tabindex="-1"></a>  n1, n2, media1, media2, s1, s2,</span>
+<span id="cb63-30"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-30" tabindex="-1"></a>  Sp2, Sp, SE, gl, t_manual, p_manual,</span>
+<span id="cb63-31"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-31" tabindex="-1"></a>  ic_inf, ic_sup</span>
+<span id="cb63-32"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb63-32" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 14
+##      n1    n2 media1 media2    s1    s2   Sp2    Sp    SE    gl t_manual p_manual ic_inf ic_sup
+##   &lt;int&gt; &lt;int&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt;
+## 1   100   100   121.   78.9  9.13  9.48  86.6  9.30  1.32   198     31.9 6.20e-80   39.4   44.6</code></pre>
+</div>
+<div id="comparación-t.test-vs.-cálculo-manual" class="section level3 hasAnchor" number="8.4.3">
+<h3><span class="header-section-number">8.4.3</span> Comparación <code>t.test()</code> vs. cálculo manual<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#comparaci%C3%B3n-t.test-vs.-c%C3%A1lculo-manual" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-1" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb65-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-2" tabindex="-1"></a>  Estadístico <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;t&quot;</span>, <span class="st">&quot;gl&quot;</span>, <span class="st">&quot;p-valor&quot;</span>, <span class="st">&quot;IC 95% inf&quot;</span>, <span class="st">&quot;IC 95% sup&quot;</span>),</span>
+<span id="cb65-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-3" tabindex="-1"></a>  <span class="st">`</span><span class="at">t.test()</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(</span>
+<span id="cb65-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-4" tabindex="-1"></a>    <span class="fu">unname</span>(resultado_t<span class="sc">$</span>statistic),</span>
+<span id="cb65-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-5" tabindex="-1"></a>    <span class="fu">unname</span>(resultado_t<span class="sc">$</span>parameter),</span>
+<span id="cb65-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-6" tabindex="-1"></a>    resultado_t<span class="sc">$</span>p.value,</span>
+<span id="cb65-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-7" tabindex="-1"></a>    resultado_t<span class="sc">$</span>conf.int[<span class="dv">1</span>],</span>
+<span id="cb65-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-8" tabindex="-1"></a>    resultado_t<span class="sc">$</span>conf.int[<span class="dv">2</span>]</span>
+<span id="cb65-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-9" tabindex="-1"></a>  ),</span>
+<span id="cb65-10"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-10" tabindex="-1"></a>  <span class="st">`</span><span class="at">Manual (pooled)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(t_manual, gl, p_manual, ic_inf, ic_sup)</span>
+<span id="cb65-11"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb65-11" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## # A tibble: 5 × 3
+##   Estadístico `t.test()` `Manual (pooled)`
+##   &lt;chr&gt;            &lt;dbl&gt;             &lt;dbl&gt;
+## 1 t             3.19e+ 1          3.19e+ 1
+## 2 gl            1.98e+ 2          1.98e+ 2
+## 3 p-valor       6.20e-80          6.20e-80
+## 4 IC 95% inf    3.94e+ 1          3.94e+ 1
+## 5 IC 95% sup    4.46e+ 1          4.46e+ 1</code></pre>
+<p><strong>Interpretación.</strong> Los valores calculados a mano coinciden con los que entrega <code>t.test(var.equal = TRUE)</code>, confirmando que la función internamente aplica el teorema de la varianza combinada (pooled variance). El estadístico t obtenido es muy grande y el p-valor es prácticamente cero, por lo que se rechaza la hipótesis nula, existe una diferencia significativa entre la media de la presión sistólica y la presión diastólica.</p>
+<hr />
+</div>
+</div>
+<div id="diferencia-de-medias-con-distribución-normal-z" class="section level2 hasAnchor" number="8.5">
+<h2><span class="header-section-number">8.5</span> 4. Diferencia de medias con distribución normal (z)<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#diferencia-de-medias-con-distribuci%C3%B3n-normal-z" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>Cuando el tamaño de muestra es suficientemente grande (como aquí, con <span class="math inline">\(n_1 = n_2 = 100\)</span>), o cuando se asume que las varianzas poblacionales son conocidas, la diferencia de medias se puede evaluar con el estadístico z, usando el mismo principio del error estándar combinado, pero comparando contra la distribución normal estándar en lugar de la t:</p>
+<p><span class="math display">\[
+z = \frac{\bar{X}_1 - \bar{X}_2}{\sqrt{\dfrac{\sigma_1^2}{n_1}+\dfrac{\sigma_2^2}{n_2}}}
+\]</span></p>
+<p>En la práctica, al no conocer <span class="math inline">\(\sigma_1^2\)</span> y <span class="math inline">\(\sigma_2^2\)</span>, se aproximan con las varianzas muestrales <span class="math inline">\(S_1^2\)</span> y <span class="math inline">\(S_2^2\)</span>.</p>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-1" tabindex="-1"></a><span class="co"># Error estándar (aproximación con varianzas muestrales, sin pooled)</span></span>
+<span id="cb67-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-2" tabindex="-1"></a>SE_z <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(s1<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>n1 <span class="sc">+</span> s2<span class="sc">^</span><span class="dv">2</span><span class="sc">/</span>n2)</span>
+<span id="cb67-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-3" tabindex="-1"></a></span>
+<span id="cb67-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-4" tabindex="-1"></a><span class="co"># Estadístico z</span></span>
+<span id="cb67-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-5" tabindex="-1"></a>z_manual <span class="ot">&lt;-</span> (media1 <span class="sc">-</span> media2) <span class="sc">/</span> SE_z</span>
+<span id="cb67-6"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-6" tabindex="-1"></a></span>
+<span id="cb67-7"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-7" tabindex="-1"></a><span class="co"># p-valor con la normal estándar (dos colas)</span></span>
+<span id="cb67-8"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-8" tabindex="-1"></a>p_z <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> <span class="fu">pnorm</span>(<span class="fu">abs</span>(z_manual), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb67-9"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-9" tabindex="-1"></a></span>
+<span id="cb67-10"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-10" tabindex="-1"></a><span class="co"># Intervalo de confianza al 95%</span></span>
+<span id="cb67-11"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-11" tabindex="-1"></a>z_critico <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
+<span id="cb67-12"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-12" tabindex="-1"></a>ic_inf_z <span class="ot">&lt;-</span> (media1 <span class="sc">-</span> media2) <span class="sc">-</span> z_critico <span class="sc">*</span> SE_z</span>
+<span id="cb67-13"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-13" tabindex="-1"></a>ic_sup_z <span class="ot">&lt;-</span> (media1 <span class="sc">-</span> media2) <span class="sc">+</span> z_critico <span class="sc">*</span> SE_z</span>
+<span id="cb67-14"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-14" tabindex="-1"></a></span>
+<span id="cb67-15"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-15" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb67-16"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-16" tabindex="-1"></a>  SE_z, z_manual, p_z, ic_inf_z, ic_sup_z</span>
+<span id="cb67-17"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb67-17" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## # A tibble: 1 × 5
+##    SE_z z_manual       p_z ic_inf_z ic_sup_z
+##   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;    &lt;dbl&gt;
+## 1  1.32     31.9 3.87e-223     39.4     44.5</code></pre>
+<div id="comparación-t-vs.-z" class="section level3 hasAnchor" number="8.5.1">
+<h3><span class="header-section-number">8.5.1</span> Comparación t vs. z<a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#comparaci%C3%B3n-t-vs.-z" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb69-1" tabindex="-1"></a><span class="fu">tibble</span>(</span>
+<span id="cb69-2"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb69-2" tabindex="-1"></a>  Estadístico <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&quot;Estadístico&quot;</span>, <span class="st">&quot;p-valor&quot;</span>, <span class="st">&quot;IC 95% inf&quot;</span>, <span class="st">&quot;IC 95% sup&quot;</span>),</span>
+<span id="cb69-3"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb69-3" tabindex="-1"></a>  <span class="st">`</span><span class="at">t (pooled)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(t_manual, p_manual, ic_inf, ic_sup),</span>
+<span id="cb69-4"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb69-4" tabindex="-1"></a>  <span class="st">`</span><span class="at">z (normal)</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">c</span>(z_manual, p_z, ic_inf_z, ic_sup_z)</span>
+<span id="cb69-5"><a href="presión-arterial-razón-de-varianzas-y-diferencia-de-medias.html#cb69-5" tabindex="-1"></a>)</span></code></pre></div>
+<pre><code>## # A tibble: 4 × 3
+##   Estadístico `t (pooled)` `z (normal)`
+##   &lt;chr&gt;              &lt;dbl&gt;        &lt;dbl&gt;
+## 1 Estadístico     3.19e+ 1    3.19e+  1
+## 2 p-valor         6.20e-80    3.87e-223
+## 3 IC 95% inf      3.94e+ 1    3.94e+  1
+## 4 IC 95% sup      4.46e+ 1    4.45e+  1</code></pre>
+<p><strong>Interpretación.</strong> Al tener un tamaño de muestra grande (<span class="math inline">\(n=100\)</span> en cada grupo), el estadístico z y el estadístico t son prácticamente idénticos, y ambas pruebas llevan a la misma conclusión: se rechaza <span class="math inline">\(H_0\)</span> y se confirma que la presión sistólica es en promedio significativamente mayor que la presión diastólica. La diferencia entre ambos métodos radica en que t usa la varianza combinada (pooled) y la distribución t con <span class="math inline">\(gl = n_1+n_2-2\)</span>, mientras que z usa las varianzas muestrales por separado y la distribución normal estándar; con muestras grandes ambas distribuciones convergen, por lo que los resultados son prácticamente equivalentes.</p>
+
+</div>
+</div>
+</div>
+            </section>
+
+          </div>
+        </div>
+      </div>
+<a href="applications.html" class="navigation navigation-prev " aria-label="Previous page"><i class="fa fa-angle-left"></i></a>
+<a href="final-words.html" class="navigation navigation-next " aria-label="Next page"><i class="fa fa-angle-right"></i></a>
+    </div>
+  </div>
+<script src="libs/gitbook-2.6.7/js/app.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/clipboard.min.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-search.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-sharing.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-fontsettings.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-bookdown.js"></script>
+<script src="libs/gitbook-2.6.7/js/jquery.highlight.js"></script>
+<script src="libs/gitbook-2.6.7/js/plugin-clipboard.js"></script>
+<script>
+gitbook.require(["gitbook"], function(gitbook) {
+gitbook.start({
+  "sharing": {
+    "github": false,
+    "facebook": true,
+    "twitter": true,
+    "linkedin": false,
+    "weibo": false,
+    "instapaper": false,
+    "vk": false,
+    "whatsapp": false,
+    "all": ["facebook", "twitter", "linkedin", "weibo", "instapaper"]
+  },
+  "fontsettings": {
+    "theme": "white",
+    "family": "sans",
+    "size": 2
+  },
+  "edit": {
+    "link": "https://github.com/rstudio/bookdown-demo/edit/master/05-DiferenciaMedias_Presion.Rmd",
+    "text": "Edit"
+  },
+  "history": {
+    "link": null,
+    "text": null
+  },
+  "view": {
+    "link": null,
+    "text": null
+  },
+  "download": ["bookdown-demo.pdf", "bookdown-demo.epub"],
+  "search": {
+    "engine": "fuse",
+    "options": null
+  },
+  "toc": {
+    "collapse": "subsection"
+  }
+});
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.9/latest.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+
+</html>

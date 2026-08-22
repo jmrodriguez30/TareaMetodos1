@@ -1,0 +1,1 @@
+invisible(sapply(setdiff(list.files(pattern='\\.Rmd$'), 'bookdown-demo.Rmd'), function(f) cat(f, '->', sum(grepl('^# [^#]', readLines(f, warn=FALSE))), 'titulo(s)\n')))
